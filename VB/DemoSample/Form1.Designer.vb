@@ -104,8 +104,10 @@ Partial Class Form1
         '
         Me.SftBox1.Contents = CType(resources.GetObject("SftBox1.Contents"), Softelvdm.SftBoxNET.ContentsClass)
         Me.SftBox1.DropDownWidthMode = Softelvdm.SftBoxNET.DropDownWidthModeEnum.Optimal
+        Me.SftBox1.ImageScaling = Softelvdm.SftBoxNET.Controls.ImageScalingEnum.Stretch
         Me.SftBox1.Location = New System.Drawing.Point(150, 25)
         Me.SftBox1.Name = "SftBox1"
+        Me.SftBox1.PixelScaling = Softelvdm.SftBoxNET.Controls.PixelScalingEnum.Stretch
         Me.SftBox1.Size = New System.Drawing.Size(390, 22)
         Me.SftBox1.Style = Softelvdm.SftBoxNET.BoxStyleEnum.DropDownList
         Me.SftBox1.TabIndex = 1
@@ -123,8 +125,10 @@ Partial Class Form1
         '
         Me.SftBox2.Contents = CType(resources.GetObject("SftBox2.Contents"), Softelvdm.SftBoxNET.ContentsClass)
         Me.SftBox2.DropDownItems = 12
+        Me.SftBox2.ImageScaling = Softelvdm.SftBoxNET.Controls.ImageScalingEnum.Stretch
         Me.SftBox2.Location = New System.Drawing.Point(150, 59)
         Me.SftBox2.Name = "SftBox2"
+        Me.SftBox2.PixelScaling = Softelvdm.SftBoxNET.Controls.PixelScalingEnum.Stretch
         Me.SftBox2.SearchMode = Softelvdm.SftBoxNET.SearchModeEnum.AutoComplete
         Me.SftBox2.Size = New System.Drawing.Size(390, 22)
         Me.SftBox2.TabIndex = 3
@@ -145,8 +149,10 @@ Partial Class Form1
         Me.SftBox3.DropDownResizable = True
         Me.SftBox3.DropDownWidth = 300
         Me.SftBox3.DropDownWidthMode = Softelvdm.SftBoxNET.DropDownWidthModeEnum.Fixed
+        Me.SftBox3.ImageScaling = Softelvdm.SftBoxNET.Controls.ImageScalingEnum.Stretch
         Me.SftBox3.Location = New System.Drawing.Point(150, 93)
         Me.SftBox3.Name = "SftBox3"
+        Me.SftBox3.PixelScaling = Softelvdm.SftBoxNET.Controls.PixelScalingEnum.Stretch
         Me.SftBox3.SelectionDisplay = Softelvdm.SftBoxNET.SelectionDisplayEnum.Text
         Me.SftBox3.Size = New System.Drawing.Size(250, 22)
         Me.SftBox3.Style = Softelvdm.SftBoxNET.BoxStyleEnum.DropDownList
@@ -164,8 +170,10 @@ Partial Class Form1
         'SftBox4
         '
         Me.SftBox4.Contents = CType(resources.GetObject("SftBox4.Contents"), Softelvdm.SftBoxNET.ContentsClass)
+        Me.SftBox4.ImageScaling = Softelvdm.SftBoxNET.Controls.ImageScalingEnum.Stretch
         Me.SftBox4.Location = New System.Drawing.Point(450, 93)
         Me.SftBox4.Name = "SftBox4"
+        Me.SftBox4.PixelScaling = Softelvdm.SftBoxNET.Controls.PixelScalingEnum.Stretch
         Me.SftBox4.Size = New System.Drawing.Size(90, 22)
         Me.SftBox4.TabIndex = 7
         Me.SftBox4.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
@@ -193,8 +201,10 @@ Partial Class Form1
         Me.SftBox5.Contents = CType(resources.GetObject("SftBox5.Contents"), Softelvdm.SftBoxNET.ContentsClass)
         Me.SftBox5.DropDownItems = 10
         Me.SftBox5.DropOnInput = True
+        Me.SftBox5.ImageScaling = Softelvdm.SftBoxNET.Controls.ImageScalingEnum.Stretch
         Me.SftBox5.Location = New System.Drawing.Point(150, 171)
         Me.SftBox5.Name = "SftBox5"
+        Me.SftBox5.PixelScaling = Softelvdm.SftBoxNET.Controls.PixelScalingEnum.Stretch
         Me.SftBox5.Placeholder = "Type part of a city name"
         Me.SftBox5.SearchMode = Softelvdm.SftBoxNET.SearchModeEnum.Filter
         Me.SftBox5.ShowClearButton = True
@@ -213,8 +223,10 @@ Partial Class Form1
         'SftBox6
         '
         Me.SftBox6.Contents = CType(resources.GetObject("SftBox6.Contents"), Softelvdm.SftBoxNET.ContentsClass)
+        Me.SftBox6.ImageScaling = Softelvdm.SftBoxNET.Controls.ImageScalingEnum.Stretch
         Me.SftBox6.Location = New System.Drawing.Point(150, 205)
         Me.SftBox6.Name = "SftBox6"
+        Me.SftBox6.PixelScaling = Softelvdm.SftBoxNET.Controls.PixelScalingEnum.Stretch
         Me.SftBox6.Size = New System.Drawing.Size(390, 22)
         Me.SftBox6.Style = Softelvdm.SftBoxNET.BoxStyleEnum.DropDownList
         Me.SftBox6.TabIndex = 12
@@ -240,8 +252,10 @@ Partial Class Form1
         'SftBox7
         '
         Me.SftBox7.Contents = CType(resources.GetObject("SftBox7.Contents"), Softelvdm.SftBoxNET.ContentsClass)
+        Me.SftBox7.ImageScaling = Softelvdm.SftBoxNET.Controls.ImageScalingEnum.Stretch
         Me.SftBox7.Location = New System.Drawing.Point(150, 259)
         Me.SftBox7.Name = "SftBox7"
+        Me.SftBox7.PixelScaling = Softelvdm.SftBoxNET.Controls.PixelScalingEnum.Stretch
         Me.SftBox7.Size = New System.Drawing.Size(390, 180)
         Me.SftBox7.Style = Softelvdm.SftBoxNET.BoxStyleEnum.Simple
         Me.SftBox7.TabIndex = 15

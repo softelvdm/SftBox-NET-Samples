@@ -108,8 +108,10 @@ namespace DemoSample {
             //
             this.sftBox1.Contents = ((Softelvdm.SftBoxNET.ContentsClass)(resources.GetObject("sftBox1.Contents")));
             this.sftBox1.DropDownWidthMode = Softelvdm.SftBoxNET.DropDownWidthModeEnum.Optimal;
+            this.sftBox1.ImageScaling = Softelvdm.SftBoxNET.Controls.ImageScalingEnum.Stretch;
             this.sftBox1.Location = new System.Drawing.Point(150, 25);
             this.sftBox1.Name = "sftBox1";
+            this.sftBox1.PixelScaling = Softelvdm.SftBoxNET.Controls.PixelScalingEnum.Stretch;
             this.sftBox1.Size = new System.Drawing.Size(390, 22);
             this.sftBox1.Style = Softelvdm.SftBoxNET.BoxStyleEnum.DropDownList;
             this.sftBox1.TabIndex = 1;
@@ -127,8 +129,10 @@ namespace DemoSample {
             //
             this.sftBox2.Contents = ((Softelvdm.SftBoxNET.ContentsClass)(resources.GetObject("sftBox2.Contents")));
             this.sftBox2.DropDownItems = 12;
+            this.sftBox2.ImageScaling = Softelvdm.SftBoxNET.Controls.ImageScalingEnum.Stretch;
             this.sftBox2.Location = new System.Drawing.Point(150, 59);
             this.sftBox2.Name = "sftBox2";
+            this.sftBox2.PixelScaling = Softelvdm.SftBoxNET.Controls.PixelScalingEnum.Stretch;
             this.sftBox2.SearchMode = Softelvdm.SftBoxNET.SearchModeEnum.AutoComplete;
             this.sftBox2.Size = new System.Drawing.Size(390, 22);
             this.sftBox2.TabIndex = 3;
@@ -149,8 +153,10 @@ namespace DemoSample {
             this.sftBox3.DropDownResizable = true;
             this.sftBox3.DropDownWidth = 300;
             this.sftBox3.DropDownWidthMode = Softelvdm.SftBoxNET.DropDownWidthModeEnum.Fixed;
+            this.sftBox3.ImageScaling = Softelvdm.SftBoxNET.Controls.ImageScalingEnum.Stretch;
             this.sftBox3.Location = new System.Drawing.Point(150, 93);
             this.sftBox3.Name = "sftBox3";
+            this.sftBox3.PixelScaling = Softelvdm.SftBoxNET.Controls.PixelScalingEnum.Stretch;
             this.sftBox3.SelectedItemChanged += new System.EventHandler(this.sftBox3_SelectedItemChanged);
             this.sftBox3.SelectionDisplay = Softelvdm.SftBoxNET.SelectionDisplayEnum.Text;
             this.sftBox3.Size = new System.Drawing.Size(250, 22);
@@ -170,8 +176,10 @@ namespace DemoSample {
             //
             this.sftBox4.Contents = ((Softelvdm.SftBoxNET.ContentsClass)(resources.GetObject("sftBox4.Contents")));
             this.sftBox4.EditTextChanged += new System.EventHandler(this.sftBox4_EditTextChanged);
+            this.sftBox4.ImageScaling = Softelvdm.SftBoxNET.Controls.ImageScalingEnum.Stretch;
             this.sftBox4.Location = new System.Drawing.Point(450, 93);
             this.sftBox4.Name = "sftBox4";
+            this.sftBox4.PixelScaling = Softelvdm.SftBoxNET.Controls.PixelScalingEnum.Stretch;
             this.sftBox4.SelectedItemChanged += new System.EventHandler(this.sftBox4_SelectedItemChanged);
             this.sftBox4.Size = new System.Drawing.Size(90, 22);
             this.sftBox4.TabIndex = 7;
@@ -200,8 +208,10 @@ namespace DemoSample {
             this.sftBox5.Contents = ((Softelvdm.SftBoxNET.ContentsClass)(resources.GetObject("sftBox5.Contents")));
             this.sftBox5.DropDownItems = 10;
             this.sftBox5.DropOnInput = true;
+            this.sftBox5.ImageScaling = Softelvdm.SftBoxNET.Controls.ImageScalingEnum.Stretch;
             this.sftBox5.Location = new System.Drawing.Point(150, 171);
             this.sftBox5.Name = "sftBox5";
+            this.sftBox5.PixelScaling = Softelvdm.SftBoxNET.Controls.PixelScalingEnum.Stretch;
             this.sftBox5.Placeholder = "Type part of a city name";
             this.sftBox5.SearchMode = Softelvdm.SftBoxNET.SearchModeEnum.Filter;
             this.sftBox5.ShowClearButton = true;
@@ -220,8 +230,10 @@ namespace DemoSample {
             // sftBox6
             //
             this.sftBox6.Contents = ((Softelvdm.SftBoxNET.ContentsClass)(resources.GetObject("sftBox6.Contents")));
+            this.sftBox6.ImageScaling = Softelvdm.SftBoxNET.Controls.ImageScalingEnum.Stretch;
             this.sftBox6.Location = new System.Drawing.Point(150, 205);
             this.sftBox6.Name = "sftBox6";
+            this.sftBox6.PixelScaling = Softelvdm.SftBoxNET.Controls.PixelScalingEnum.Stretch;
             this.sftBox6.Size = new System.Drawing.Size(390, 22);
             this.sftBox6.Style = Softelvdm.SftBoxNET.BoxStyleEnum.DropDownList;
             this.sftBox6.TabIndex = 12;
@@ -247,8 +259,10 @@ namespace DemoSample {
             // sftBox7
             //
             this.sftBox7.Contents = ((Softelvdm.SftBoxNET.ContentsClass)(resources.GetObject("sftBox7.Contents")));
+            this.sftBox7.ImageScaling = Softelvdm.SftBoxNET.Controls.ImageScalingEnum.Stretch;
             this.sftBox7.Location = new System.Drawing.Point(150, 259);
             this.sftBox7.Name = "sftBox7";
+            this.sftBox7.PixelScaling = Softelvdm.SftBoxNET.Controls.PixelScalingEnum.Stretch;
             this.sftBox7.Size = new System.Drawing.Size(390, 180);
             this.sftBox7.Style = Softelvdm.SftBoxNET.BoxStyleEnum.Simple;
             this.sftBox7.TabIndex = 15;

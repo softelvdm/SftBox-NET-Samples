@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Globalization;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 using Softelvdm.SftBoxNET;
@@ -14,8 +15,10 @@ namespace DemoSample {
         private SftBox[] boxes;
         private Order order = new Order();
         private Font previewFont;
+        private readonly int systemDpi;
 
         public Form1() {
+            systemDpi = DeviceDpi; // until the form has a window
             InitializeComponent();
             boxes = new SftBox[] { sftBox1, sftBox2, sftBox3, sftBox4, sftBox5, sftBox6, sftBox7 };
 
@@ -46,6 +49,7 @@ namespace DemoSample {
         // another scale. Setting another font and then the inherited one again makes it use the new one.
         private void Form1_DpiChanged(object sender, DpiChangedEventArgs e) {
             BeginInvoke(new MethodInvoker(delegate {
+                UpdatePreview();
                 foreach (Control c in groupOptions.Controls) {
                     if (!(c is ComboBox)) continue;
                     using (Font other = new Font(Font.FontFamily, Font.Size + 1, Font.Style, Font.Unit)) {
@@ -90,7 +94,7 @@ namespace DemoSample {
                 if (!family.IsStyleAvailable(style))
                     continue;
                 Font old = previewFont;
-                previewFont = new Font(family, size, style);
+                previewFont = new Font(family, size * DeviceDpi / systemDpi, style); // a font is as large as on the primary monitor otherwise
                 labelPreview.Font = previewFont;
                 if (old != null)
                     old.Dispose();
@@ -182,6 +186,38 @@ namespace DemoSample {
             foreach (SftBox box in boxes)
                 box.DropOnFocus = checkDropOnFocus.Checked;
         }
+
+        // Windows Forms on .NET Framework lays out a form that opens on a monitor whose scaling differs from the primary monitor's
+        // for the primary monitor and never scales it; the message it missed makes it scale for the monitor the window is on.
+        // It is sent before the Load event, whose handlers can then measure texts in the scaled font.
+        protected override void OnLoad(EventArgs e) {
+            int dpi = (int)GetDpiForWindow(Handle);
+            if (dpi != DeviceDpi) {
+                float factor = dpi / (float)DeviceDpi;
+                Size size = SizeFromClientSize(ClientSize);
+                RECT bounds = new RECT { left = Left, top = Top, right = Left + (int)Math.Round(size.Width * factor), bottom = Top + (int)Math.Round(size.Height * factor) };
+                SendMessage(Handle, WM_DPICHANGED, (IntPtr)(dpi << 16 | dpi), ref bounds);
+            }
+            base.OnLoad(e);
+        }
+
+        // The new window has the frame of its monitor, which leaves more or less room inside than the form was laid out for.
+        protected override void CreateHandle() {
+            Size client = ClientSize;
+            SuspendLayout();
+            base.CreateHandle();
+            if (GetDpiForWindow(Handle) != DeviceDpi && WindowState == FormWindowState.Normal)
+                Size += client - ClientSize;
+            ResumeLayout();
+        }
+
+        private const int WM_DPICHANGED = 0x02E0;
+        [StructLayout(LayoutKind.Sequential)]
+        private struct RECT { public int left, top, right, bottom; }
+        [DllImport("user32.dll")]
+        private static extern uint GetDpiForWindow(IntPtr hwnd);
+        [DllImport("user32.dll")]
+        private static extern IntPtr SendMessage(IntPtr hwnd, int msg, IntPtr wParam, ref RECT lParam);
     }
 
     // The object the lookup combo box is bound to.

@@ -56,10 +56,12 @@ namespace EventViewer {
             this.sftBox1.DropDownResized += new System.EventHandler(this.sftBox1_DropDownResized);
             this.sftBox1.EditTextChanged += new System.EventHandler(this.sftBox1_EditTextChanged);
             this.sftBox1.Enter += new System.EventHandler(this.sftBox1_Enter);
+            this.sftBox1.ImageScaling = Softelvdm.SftBoxNET.Controls.ImageScalingEnum.Stretch;
             this.sftBox1.KeyDown += new System.Windows.Forms.KeyEventHandler(this.sftBox1_KeyDown);
             this.sftBox1.Leave += new System.EventHandler(this.sftBox1_Leave);
             this.sftBox1.Location = new System.Drawing.Point(200, 12);
             this.sftBox1.Name = "sftBox1";
+            this.sftBox1.PixelScaling = Softelvdm.SftBoxNET.Controls.PixelScalingEnum.Stretch;
             this.sftBox1.Placeholder = "Type a fruit";
             this.sftBox1.SearchMode = Softelvdm.SftBoxNET.SearchModeEnum.AutoComplete;
             this.sftBox1.SelectedItemChanged += new System.EventHandler(this.sftBox1_SelectedItemChanged);
@@ -86,10 +88,12 @@ namespace EventViewer {
             this.sftBox2.DropDownOpening += new System.ComponentModel.CancelEventHandler(this.sftBox2_DropDownOpening);
             this.sftBox2.DropDownWidthMode = Softelvdm.SftBoxNET.DropDownWidthModeEnum.Optimal;
             this.sftBox2.Enter += new System.EventHandler(this.sftBox2_Enter);
+            this.sftBox2.ImageScaling = Softelvdm.SftBoxNET.Controls.ImageScalingEnum.Stretch;
             this.sftBox2.KeyDown += new System.Windows.Forms.KeyEventHandler(this.sftBox2_KeyDown);
             this.sftBox2.Leave += new System.EventHandler(this.sftBox2_Leave);
             this.sftBox2.Location = new System.Drawing.Point(200, 46);
             this.sftBox2.Name = "sftBox2";
+            this.sftBox2.PixelScaling = Softelvdm.SftBoxNET.Controls.PixelScalingEnum.Stretch;
             this.sftBox2.SelectedItemChanged += new System.EventHandler(this.sftBox2_SelectedItemChanged);
             this.sftBox2.SelectedValueChanged += new System.EventHandler(this.sftBox2_SelectedValueChanged);
             this.sftBox2.SelectionCommitted += new System.EventHandler(this.sftBox2_SelectionCommitted);

@@ -46,8 +46,10 @@ Partial Class Form1
         '
         Me.SftBox1.Contents = CType(resources.GetObject("SftBox1.Contents"), Softelvdm.SftBoxNET.ContentsClass)
         Me.SftBox1.DropDownResizable = True
+        Me.SftBox1.ImageScaling = Softelvdm.SftBoxNET.Controls.ImageScalingEnum.Stretch
         Me.SftBox1.Location = New System.Drawing.Point(200, 12)
         Me.SftBox1.Name = "SftBox1"
+        Me.SftBox1.PixelScaling = Softelvdm.SftBoxNET.Controls.PixelScalingEnum.Stretch
         Me.SftBox1.Placeholder = "Type a fruit"
         Me.SftBox1.SearchMode = Softelvdm.SftBoxNET.SearchModeEnum.AutoComplete
         Me.SftBox1.Size = New System.Drawing.Size(300, 22)
@@ -66,8 +68,10 @@ Partial Class Form1
         '
         Me.SftBox2.Contents = CType(resources.GetObject("SftBox2.Contents"), Softelvdm.SftBoxNET.ContentsClass)
         Me.SftBox2.DropDownWidthMode = Softelvdm.SftBoxNET.DropDownWidthModeEnum.Optimal
+        Me.SftBox2.ImageScaling = Softelvdm.SftBoxNET.Controls.ImageScalingEnum.Stretch
         Me.SftBox2.Location = New System.Drawing.Point(200, 46)
         Me.SftBox2.Name = "SftBox2"
+        Me.SftBox2.PixelScaling = Softelvdm.SftBoxNET.Controls.PixelScalingEnum.Stretch
         Me.SftBox2.Size = New System.Drawing.Size(300, 22)
         Me.SftBox2.Style = Softelvdm.SftBoxNET.BoxStyleEnum.DropDownList
         Me.SftBox2.TabIndex = 3

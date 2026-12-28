@@ -1,6 +1,7 @@
 Imports System.ComponentModel
 Imports System.Data
 Imports System.Globalization
+Imports System.Runtime.InteropServices
 Imports Softelvdm.SftBoxNET
 Imports Softelvdm.SftBoxNET.Controls
 
@@ -9,6 +10,7 @@ Public Class Form1
     Private boxes() As SftBox
     Private order As New Order()
     Private previewFont As Font
+    Private ReadOnly systemDpi As Integer = DeviceDpi ' until the form has a window
 
     Public Sub New()
         InitializeComponent()
@@ -41,6 +43,7 @@ Public Class Form1
     ' another scale. Setting another font and then the inherited one again makes it use the new one.
     Private Sub Form1_DpiChanged(ByVal sender As Object, ByVal e As DpiChangedEventArgs) Handles Me.DpiChanged
         BeginInvoke(New MethodInvoker(Sub()
+                                          UpdatePreview()
                                           For Each c As Control In GroupOptions.Controls
                                               If Not TypeOf c Is ComboBox Then Continue For
                                               Using other As New Font(Font.FontFamily, Font.Size + 1, Font.Style, Font.Unit)
@@ -83,7 +86,7 @@ Public Class Form1
         For Each style As FontStyle In New FontStyle() {FontStyle.Regular, FontStyle.Bold, FontStyle.Italic, FontStyle.Bold Or FontStyle.Italic}
             If Not family.IsStyleAvailable(style) Then Continue For
             Dim old As Font = previewFont
-            previewFont = New Font(family, size, style)
+            previewFont = New Font(family, size * DeviceDpi / systemDpi, style) ' a font is as large as on the primary monitor otherwise
             LabelPreview.Font = previewFont
             If old IsNot Nothing Then old.Dispose()
             Return
@@ -186,6 +189,42 @@ Public Class Form1
         Next
     End Sub
 
+    ' Windows Forms on .NET Framework lays out a form that opens on a monitor whose scaling differs from the primary monitor's
+    ' for the primary monitor and never scales it; the message it missed makes it scale for the monitor the window is on.
+    ' It is sent before the Load event, whose handlers can then measure texts in the scaled font.
+    Protected Overrides Sub OnLoad(e As EventArgs)
+        Dim dpi As Integer = CInt(GetDpiForWindow(Handle))
+        If dpi <> DeviceDpi Then
+            Dim factor As Single = dpi / CSng(DeviceDpi)
+            Dim size As Size = SizeFromClientSize(ClientSize)
+            Dim bounds As New RECT With {.left = Me.Left, .top = Me.Top, .right = Me.Left + CInt(Math.Round(size.Width * factor)), .bottom = Me.Top + CInt(Math.Round(size.Height * factor))}
+            SendMessage(Handle, WM_DPICHANGED, New IntPtr(dpi << 16 Or dpi), bounds)
+        End If
+        MyBase.OnLoad(e)
+    End Sub
+
+    ' The new window has the frame of its monitor, which leaves more or less room inside than the form was laid out for.
+    Protected Overrides Sub CreateHandle()
+        Dim client As Size = ClientSize
+        SuspendLayout()
+        MyBase.CreateHandle()
+        If GetDpiForWindow(Handle) <> DeviceDpi AndAlso WindowState = FormWindowState.Normal Then
+            Me.Size += client - ClientSize
+        End If
+        ResumeLayout()
+    End Sub
+
+    Private Const WM_DPICHANGED As Integer = &H2E0
+    <StructLayout(LayoutKind.Sequential)>
+    Private Structure RECT
+        Public left, top, right, bottom As Integer
+    End Structure
+    <DllImport("user32.dll")>
+    Private Shared Function GetDpiForWindow(hwnd As IntPtr) As UInteger
+    End Function
+    <DllImport("user32.dll")>
+    Private Shared Function SendMessage(hwnd As IntPtr, msg As Integer, wParam As IntPtr, ByRef lParam As RECT) As IntPtr
+    End Function
 End Class
 
 ' The object the lookup combo box is bound to.
