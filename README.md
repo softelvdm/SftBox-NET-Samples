@@ -30,7 +30,7 @@ The documentation's [Samples](https://softelvdm.com/Documentation/SftBox%20NET%2
 
 ## Building the samples
 
-1. Install SftBox/NET from the [product page](https://softelvdm.com/Store/Product-Detail/Name/SftBox%20NET%203%200?ProductId=3138); the free trial works. Setup installs the control in `C:\Program Files (x86)\Softelvdm\SftBox NET 3.0\Bin`, where the sample projects look for it.
+1. Install SftBox/NET from the [product page](https://softelvdm.com/Store/Product-Detail/Name/SftBox%20NET%203%200?ProductId=3138). The free trial works. Setup installs the control in `C:\Program Files (x86)\Softelvdm\SftBox NET 3.0\Bin`, where the sample projects look for it.
 2. Open a sample's `.sln` file in Visual Studio and run it.
 
 If the control is installed in another folder, set the `SftBoxNETBin` environment variable to its `Bin` folder, or change the default in `Directory.Build.props`.
